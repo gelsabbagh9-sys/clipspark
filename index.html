@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Create short-form video hooks and scripts for Reels, TikTok and YouTube Shorts.">
+<title>ClipSpark — Short Video Script Studio</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a2d;--panel2:#17223a;--text:#eef3ff;--muted:#a7b4ce;--line:#2a3856;--a:#8b7cff;--b:#36d6c3;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#25205a 0,transparent 32%),var(--bg);color:var(--text);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+.wrap{max-width:1100px;margin:auto;padding:26px 20px 60px}.nav{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:64px}
+.brand{font-size:22px;font-weight:850;letter-spacing:-.7px}.brand span{color:var(--b)}.pill{border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--muted);font-size:12px}
+.hero{text-align:center;max-width:760px;margin:0 auto 38px}.eyebrow{color:var(--b);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.05;letter-spacing:-2px;margin:14px 0}.grad{background:linear-gradient(90deg,#fff,#a99eff 60%,#5be4d3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:17px;max-width:620px;margin:0 auto}
+.layout{display:grid;grid-template-columns: .92fr 1.08fr;gap:18px;align-items:start}
+.card{background:linear-gradient(180deg,rgba(23,34,58,.96),rgba(18,26,45,.96));border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 18px 55px #0003}
+.card h2{font-size:18px;margin:0 0 5px}.hint{color:var(--muted);font-size:13px;margin:0 0 20px}
+label{display:block;font-size:13px;font-weight:700;margin:15px 0 7px;color:#dce5fa}
+input,select,textarea{width:100%;background:#0d1528;border:1px solid #30405f;border-radius:11px;padding:12px 13px;color:var(--text);font:inherit;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--a);box-shadow:0 0 0 3px #8b7cff22}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{border:0;border-radius:12px;padding:13px 17px;font:inherit;font-weight:800;cursor:pointer}
+.primary{width:100%;margin-top:20px;color:#09121e;background:linear-gradient(90deg,var(--b),#a99eff)}
+.secondary{background:#263451;color:var(--text);border:1px solid #405174;padding:9px 13px;font-size:13px}
+.result{min-height:400px}.empty{height:100%;min-height:350px;display:grid;place-items:center;text-align:center;color:var(--muted);padding:35px}
+.empty .spark{font-size:38px;margin-bottom:12px}.result-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.output{background:#0c1426;border:1px solid #2a3856;border-radius:13px;padding:15px;margin:12px 0}
+.output h3{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--b);margin:0 0 7px}
+.output p{white-space:pre-wrap;margin:0;color:#e9efff}.footer{text-align:center;color:#7f8eaa;font-size:12px;margin-top:28px}
+.note{color:#8797b5;font-size:12px;margin-top:12px}
+@media(max-width:780px){.nav{margin-bottom:42px}.layout{grid-template-columns:1fr}.wrap{padding:18px 14px 40px}.card{padding:18px}.result{min-height:300px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav"><div class="brand">Clip<span>Spark</span> ✦</div><div class="pill">FREE CREATOR TOOL · MVP</div></nav>
+  <header class="hero">
+    <div class="eyebrow">Make every second count</div>
+    <h1>Turn an idea into a <span class="grad">scroll-stopping script.</span></h1>
+    <p class="sub">Build a hook, a short-form video script and a call to action for TikTok, Reels and YouTube Shorts.</p>
+  </header>
+  <main class="layout">
+    <section class="card">
+      <h2>Build your video</h2><p class="hint">Add a topic and choose your format.</p>
+      <form id="form">
+        <label for="topic">What's your video about?</label>
+        <input id="topic" required maxlength="120" placeholder="e.g. 3 ways to save time every day">
+        <div class="row">
+          <div><label for="platform">Platform</label><select id="platform"><option>TikTok</option><option>Instagram Reels</option><option>YouTube Shorts</option></select></div>
+          <div><label for="duration">Length</label><select id="duration"><option value="15">15 seconds</option><option value="30" selected>30 seconds</option><option value="45">45 seconds</option><option value="60">60 seconds</option></select></div>
+        </div>
+        <div class="row">
+          <div><label for="language">Language</label><select id="language"><option value="English">English</option><option value="Arabic">Arabic</option></select></div>
+          <div><label for="tone">Style</label><select id="tone"><option value="curious">Curious</option><option value="friendly">Friendly</option><option value="bold">Bold</option><option value="educational">Educational</option></select></div>
+        </div>
+        <button class="primary" type="submit">✦ Generate my script</button>
+        <p class="note">This starter version uses built-in writing patterns. No account or API key required.</p>
+      </form>
+    </section>
+    <section class="card result" aria-live="polite">
+      <div class="result-head"><div><h2>Your script</h2><p class="hint" style="margin:3px 0 0">Ready to edit and record.</p></div><button id="copy" class="secondary" type="button" hidden>Copy script</button></div>
+      <div id="results" class="empty"><div><div class="spark">✧</div><strong>Your next video starts here.</strong><br>Enter a topic and generate your first script.</div></div>
+    </section>
+  </main>
+  <div class="footer">ClipSpark is an independent creator tool. Always review and personalize generated ideas before publishing.</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const templates={
+ English:{
+  hooks:["Stop scrolling — here's what you need to know about {topic}.","Most people overlook this about {topic}. Here's why it matters.","Want a simpler way to understand {topic}? Start here."],
+  open:["Here's the quick version.","Let's break it down.","Stay with me for one simple idea."],
+  cta:["Save this for later and follow for more.","Share this with someone who needs it.","What would you add? Tell me in the comments."]
+ },
+ Arabic:{
+  hooks:["استنى لحظة! دي معلومة مهمة عن {topic}.","ناس كتير بتفوتها النقطة دي بخصوص {topic}.","لو مهتم بـ {topic}، ركز في اللي جاي."],
+  open:["خلينا نبسط الموضوع بسرعة.","تعالى نفهم الفكرة خطوة بخطوة.","ركز معايا في النقطة دي."],
+  cta:["احفظ الفيديو عشان ترجعله بعدين.","ابعت الفيديو لحد ممكن يستفيد منه.","اكتب رأيك في التعليقات."]
+ }
+};
+function pick(a,n){return a[n%a.length]}
+function make(){
+ const topic=$('topic').value.trim(), lang=$('language').value, tone=$('tone').value, dur=+$('duration').value, platform=$('platform').value;
+ if(!topic)return;
+ const t=templates[lang], seed=topic.length+(dur*3)+(tone.length);
+ const hook=pick(t.hooks,seed).replaceAll('{topic}',topic);
+ const open=pick(t.open,seed+1);
+ const cta=pick(t.cta,seed+2);
+ let middle;
+ if(lang==='Arabic'){
+  middle=`1) ابدأ بأهم نقطة مرتبطة بـ ${topic}.\n2) اشرحها بمثال بسيط وواضح.\n3) اختم بنصيحة عملية يقدر المشاهد يجربها.`;
+ }else{
+  middle=`1) Lead with the most useful point about ${topic}.\n2) Explain it with one simple, relatable example.\n3) End with one practical takeaway viewers can try.`;
+ }
+ const seconds=dur<=15?["0–3s: Hook","3–11s: Main point","11–15s: CTA"]:dur<=30?["0–3s: Hook","3–8s: Set up the idea","8–24s: Explain with an example","24–30s: CTA"]:["0–4s: Hook","4–12s: Set up the idea","12–"+(dur-7)+"s: Explain and give an example","Last 7s: CTA"];
+ const script=`${hook}\n\n${open}\n${middle}\n\n${cta}`;
+ $('results').className='';
+ $('results').innerHTML=`<div class="output"><h3>1 · Hook</h3><p></p></div><div class="output"><h3>2 · Script</h3><p></p></div><div class="output"><h3>3 · Suggested timing · ${dur}s · ${platform}</h3><p></p></div>`;
+ const ps=$('results').querySelectorAll('p');ps[0].textContent=hook;ps[1].textContent=script;ps[2].textContent=seconds.join('\n');
+ $('copy').hidden=false;$('copy').dataset.text=`${hook}\n\n${script}\n\n${seconds.join('\n')}`;
+}
+$('form').addEventListener('submit',e=>{e.preventDefault();make()});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('copy').dataset.text);$('copy').textContent='Copied ✓';setTimeout(()=>$('copy').textContent='Copy script',1400)}catch(e){$('copy').textContent='Select and copy';}});
+</script>
+</body></html>

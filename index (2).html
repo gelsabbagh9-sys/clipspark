@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Create structured short-form video scripts with scenes, voiceover and visual prompts.">
+<title>ClipSpark — Short Video Script Studio</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a2d;--text:#eef3ff;--muted:#a7b4ce;--line:#2a3856;--a:#8b7cff;--b:#36d6c3}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#25205a 0,transparent 32%),var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+.wrap{max-width:1100px;margin:auto;padding:24px 18px 55px}.nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:52px}.brand{font-size:23px;font-weight:850}.brand span{color:var(--b)}.pill{border:1px solid var(--line);border-radius:99px;padding:6px 11px;color:var(--muted);font-size:12px}
+.hero{text-align:center;max-width:760px;margin:0 auto 34px}.eyebrow{color:var(--b);font-size:12px;font-weight:800;letter-spacing:2px}h1{font-size:clamp(34px,6vw,56px);line-height:1.08;letter-spacing:-1.8px;margin:12px 0}.grad{background:linear-gradient(90deg,#fff,#a99eff 60%,#5be4d3);-webkit-background-clip:text;background-clip:text;color:transparent}.sub{color:var(--muted);font-size:17px}
+.layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px;align-items:start}.card{background:linear-gradient(180deg,#17223a,#121a2d);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 18px 55px #0003}.card h2{font-size:19px;margin:0}.hint{color:var(--muted);font-size:13px;margin:3px 0 18px}
+label{display:block;font-size:13px;font-weight:750;margin:14px 0 7px;color:#dce5fa}input,select{width:100%;background:#0d1528;border:1px solid #30405f;border-radius:11px;padding:12px;color:var(--text);font:inherit;min-height:48px}
+input:focus,select:focus{outline:2px solid #8b7cff66;border-color:var(--a)}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{border:0;border-radius:12px;padding:13px 16px;font:inherit;font-weight:800;cursor:pointer}.primary{width:100%;margin-top:20px;color:#09121e;background:linear-gradient(90deg,var(--b),#a99eff)}.secondary{background:#263451;color:var(--text);border:1px solid #405174;padding:9px 13px;font-size:13px}
+.result-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.empty{min-height:350px;display:grid;place-items:center;text-align:center;color:var(--muted);padding:25px}.output{background:#0c1426;border:1px solid #2a3856;border-radius:13px;padding:15px;margin:12px 0}.output h3{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--b);margin:0 0 8px}.output p{white-space:pre-wrap;margin:0;color:#e9efff}.scene{border-left:3px solid var(--a);padding-left:13px;margin:13px 0}.scene b{color:#b9b0ff}.footer{text-align:center;color:#7f8eaa;font-size:12px;margin-top:25px}.note{color:#8797b5;font-size:12px;margin-top:12px}
+@media(max-width:780px){.layout{grid-template-columns:1fr}.nav{margin-bottom:38px}.card{padding:18px}.wrap{padding:18px 14px 40px}}
+</style></head>
+<body><div class="wrap">
+<nav class="nav"><div class="brand">Clip<span>Spark</span> ✦</div><div class="pill">SCRIPT STUDIO · V2</div></nav>
+<header class="hero"><div class="eyebrow">MAKE EVERY SECOND COUNT</div><h1>Turn an idea into a <span class="grad">complete video script.</span></h1><p class="sub">Get a hook, a real script, scene-by-scene visuals and a closing line for Shorts, Reels and TikTok.</p></header>
+<main class="layout">
+<section class="card"><h2>Build your video</h2><p class="hint">Choose what you want to create.</p>
+<form id="form">
+<label for="topic">What's your video about?</label><input id="topic" required maxlength="140" placeholder="e.g. A little rabbit gets lost in an enchanted forest">
+<div class="row"><div><label for="kind">Content type</label><select id="kind"><option value="story">Kids story / adventure</option><option value="facts">Amazing facts</option><option value="howto">How-to / educational</option><option value="list">Top 3 / list video</option></select></div>
+<div><label for="platform">Platform</label><select id="platform"><option>TikTok</option><option>Instagram Reels</option><option>YouTube Shorts</option></select></div></div>
+<div class="row"><div><label for="duration">Length</label><select id="duration"><option value="15">15 seconds</option><option value="30" selected>30 seconds</option><option value="45">45 seconds</option><option value="60">60 seconds</option></select></div>
+<div><label for="language">Language</label><select id="language"><option value="English">English</option><option value="Arabic">Arabic</option></select></div></div>
+<div><label for="tone">Tone</label><select id="tone"><option value="exciting">Exciting</option><option value="warm">Warm and friendly</option><option value="mysterious">Mysterious</option><option value="simple">Simple and clear</option></select></div>
+<button class="primary" type="submit">✦ Generate complete script</button>
+<p class="note">Free starter version. Uses structured templates in your browser; it does not call a live AI model or require an API key.</p>
+</form></section>
+<section class="card" aria-live="polite"><div class="result-head"><div><h2>Your video plan</h2><p class="hint" style="margin:3px 0 0">Script, scenes and voiceover.</p></div><button id="copy" class="secondary" type="button" hidden>Copy all</button></div>
+<div id="results" class="empty"><div><div style="font-size:38px">✧</div><strong>Your next video starts here.</strong><br>Enter a topic and generate a complete plan.</div></div></section>
+</main><div class="footer">ClipSpark is an independent creator tool. Review and personalize scripts before publishing.</div></div>
+<script>
+const $=id=>document.getElementById(id);
+const clean=s=>s.trim().replace(/[.!?]+$/,'');
+function build(topic,kind,lang,tone,duration){
+ const ar=lang==='Arabic', t=clean(topic);
+ const toneAr={exciting:'مليئة بالحماس',warm:'دافئة ولطيفة',mysterious:'غامضة ومشوقة',simple:'بسيطة وواضحة'};
+ const toneEn={exciting:'exciting',warm:'warm and friendly',mysterious:'mysterious',simple:'clear and simple'};
+ let scenes=[];
+ if(kind==='story'){
+  if(ar) scenes=[
+   ['البداية','في يوم جميل، كان هناك بطل صغير اسمه سامي يحب '+t+'. وبينما كان يستكشف المكان، سمع صوتًا غريبًا.','لقطة واسعة لعالم ملون، ثم تقريب على الشخصية وهي تلتفت بدهشة.'],
+   ['المشكلة','وجد سامي شيئًا غير متوقع، ولم يعرف ماذا يفعل. شعر بالخوف قليلًا، لكنه قرر ألا يستسلم.','إظهار الشيء الغامض، تعبير قلق على وجه الشخصية، ثم خطوة شجاعة للأمام.'],
+   ['المغامرة','اتبع سامي العلامات واحدة تلو الأخرى، حتى اكتشف أن الحل كان أقرب مما تخيل.','مونتاج سريع لثلاث لقطات: اكتشاف علامة، عبور طريق، ثم ظهور الحل.'],
+   ['النهاية','ابتسم سامي وقال: أحيانًا تبدأ أجمل المغامرات عندما نتحلى بالشجاعة!','لقطة ختامية مشرقة، الشخصية تبتسم وتلوح للمشاهد.']
+  ]; else scenes=[
+   ['The beginning',`One bright morning, a curious little hero set off to explore ${t}. Then, a strange sound came from behind the trees.`,'Wide colorful establishing shot, then push in on the hero turning toward the sound.'],
+   ['The problem','The hero discovered something unexpected. For a moment, it felt scary — but turning back was not an option.','Reveal a mysterious object or path; show a worried expression, then a brave first step.'],
+   ['The adventure','Following a trail of tiny clues, the hero crossed the forest and discovered that the answer was closer than anyone imagined.','Quick sequence: find a clue, cross a small bridge, discover the answer.'],
+   ['The ending','The little hero smiled: “Being brave does not mean having no fear. It means taking one small step anyway!”','Warm close-up, happy ending, character waves to the audience.']
+  ];
+ } else if(kind==='facts'){
+  scenes=ar?[
+   ['افتتاحية','هل تعرف أن موضوع '+t+' يخفي معلومة قد تفاجئك؟','لقطة قريبة مع سؤال كبير على الشاشة.'],
+   ['المعلومة','إليك الفكرة ببساطة: ابحث عن حقيقة محددة وموثوقة عن '+t+'، ثم اشرحها في جملة واحدة مع مثال واضح.','عرض الحقيقة الأساسية مع رسم أو صورة توضيحية.'],
+   ['التوضيح','والأجمل أن هذه المعلومة تساعدنا نفهم لماذا يحدث ذلك، وليس مجرد حفظ معلومة عابرة.','مثال بصري قصير يشرح الفكرة.'],
+   ['الخاتمة','هل كنت تعرف هذه المعلومة؟ اكتب لنا رأيك، وتأكد من مصدر المعلومة قبل نشرها.','سؤال على الشاشة مع دعوة للتعليق.']
+  ]:[
+   ['Hook',`Did you know there may be a surprising detail about ${t}?`,'Big question on screen; quick close-up or striking visual.'],
+   ['The key fact',`Here is the idea to explore: find one verified, specific fact about ${t}, then explain it in one clear sentence.`,'Show the verified fact as a bold caption with a supporting visual.'],
+   ['Make it clear','Now connect that fact to a simple everyday example so viewers understand why it matters.','Use a simple comparison, diagram or real-world example.'],
+   ['Close','Did you already know this? Share your answer below — and always check the source before posting.','End on a question card and invite comments.']
+  ];
+ } else if(kind==='howto'){
+  scenes=ar?[
+   ['المقدمة','عايز تفهم '+t+'؟ في الفيديو ده هنعرضها في ثلاث خطوات سهلة.','عنوان واضح وثلاثة أرقام تظهر على الشاشة.'],
+   ['الخطوة الأولى','ابدأ بتحديد هدفك وتجهيز الأساسيات المرتبطة بالموضوع.','عرض الخطوة الأولى عمليًا.'],
+   ['الخطوة الثانية والثالثة','نفّذ الخطوة التالية بهدوء، ثم راجع النتيجة وعدّل أي تفصيلة تحتاج تحسينًا.','عرض الخطوتين الثانية والثالثة بلقطات متتابعة.'],
+   ['الخاتمة','جرّب الخطوات وقل لنا أي جزء كان الأكثر فائدة بالنسبة لك.','تلخيص سريع ودعوة للتعليق.']
+  ]:[
+   ['Hook',`Want to understand ${t}? Here is a simple three-step starting point.`,'Show the result viewers want, then flash 1–2–3 on screen.'],
+   ['Step one','Start by defining your goal and gathering the basic tools or information you need.','Demonstrate the first step clearly.'],
+   ['Steps two and three','Move to the next action, then review the result and adjust one thing that could be improved.','Show the next actions in two quick, distinct shots.'],
+   ['Close','Try these steps and tell us which one helped you most.','Fast recap with a clear comment prompt.']
+  ];
+ } else {
+  scenes=ar?[
+   ['الافتتاحية','ثلاث نقاط تستحق تعرفها عن '+t+' — والثالثة قد تكون الأهم!','رقم 3 كبير على الشاشة مع حركة سريعة.'],
+   ['النقطة الأولى','أولًا: ابدأ بأهم معلومة أساسية عن الموضوع.','عنوان النقطة الأولى مع صورة داعمة.'],
+   ['النقطتان الثانية والثالثة','ثانيًا: وضّح تفصيلة كثيرون يغفلون عنها. ثالثًا: اختم بنصيحة عملية أو حقيقة موثوقة.','انتقال مرئي بين الرقمين 2 و3.'],
+   ['الخاتمة','أي نقطة أعجبتك أكثر؟ اكتب رقمها في التعليقات.','إظهار الأرقام الثلاثة ثم سؤال للمشاهد.']
+  ]:[
+   ['Hook',`Here are three things worth knowing about ${t} — and number three might be the most useful.`,'Large animated number 3, followed by a quick topic visual.'],
+   ['Number one','Start with the most important basic point your audience needs to understand.','Show “1” and a clear supporting image.'],
+   ['Numbers two and three','Next, reveal one detail people often overlook. Finally, give a practical tip or a verified fact viewers can use.','Fast numbered transitions from 2 to 3, each with its own visual.'],
+   ['Close','Which point was most useful? Comment 1, 2 or 3 below.','Display all three numbers and the comment prompt.']
+  ];
+ }
+ const total=duration, weights=duration===15?[3,4,5,3]:duration===30?[3,6,13,8]:duration===45?[4,9,20,12]:[5,12,27,16];
+ let elapsed=0;
+ return scenes.map((s,i)=>{let start=elapsed;elapsed+=weights[i];return {title:s[0],voice:s[1],visual:s[2],time:`${start}–${elapsed}s`};});
+}
+function generate(){
+ const topic=$('topic').value.trim(); if(!topic){$('topic').focus();return}
+ const lang=$('language').value,kind=$('kind').value,dur=+$('duration').value;
+ const scenes=build(topic,kind,lang,$('tone').value,dur);
+ const ar=lang==='Arabic';
+ let all=(ar?`ClipSpark — خطة فيديو\nالموضوع: ${topic}\nالمدة: ${dur} ثانية\n\n`:`ClipSpark — Video plan\nTopic: ${topic}\nLength: ${dur} seconds\n\n`);
+ $('results').className='';
+ $('results').innerHTML='';
+ scenes.forEach((s,i)=>{
+  const box=document.createElement('div');box.className='output';
+  const h=document.createElement('h3');h.textContent=`${i+1} · ${s.title} · ${s.time}`;
+  const voice=document.createElement('p');voice.textContent=(ar?'التعليق الصوتي:\n':'VOICEOVER:\n')+s.voice;
+  const visual=document.createElement('p');visual.style.marginTop='12px';visual.style.color='#a7b4ce';visual.textContent=(ar?'الصورة المقترحة:\n':'VISUAL:\n')+s.visual;
+  box.append(h,voice,visual);$('results').append(box);
+  all+=`${i+1}. ${s.title} (${s.time})\n${ar?'التعليق الصوتي: ':'VOICEOVER: '}${s.voice}\n${ar?'الصورة المقترحة: ':'VISUAL: '}${s.visual}\n\n`;
+ });
+ $('copy').hidden=false;$('copy').dataset.text=all;
+}
+$('form').addEventListener('submit',e=>{e.preventDefault();generate()});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('copy').dataset.text);$('copy').textContent='Copied ✓';setTimeout(()=>$('copy').textContent='Copy all',1500)}catch(e){$('copy').textContent='Copy unavailable';}});
+</script></body></html>
